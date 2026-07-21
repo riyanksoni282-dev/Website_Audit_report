@@ -1,0 +1,365 @@
+
+                         Website Performance Audit DataBase Query
+
+
+-- ============================================================
+ LEVEL 1: Overall Website Score
+
+
+CREATE TABLE overall_website_score (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    category VARCHAR(50),
+    current_score DECIMAL(6,2),
+    target_score DECIMAL(6,2),
+    minimum_acceptable DECIMAL(6,2),
+    excellent DECIMAL(6,2),
+    gap DECIMAL(6,2),
+    progress_percent DECIMAL(6,2),
+    priority VARCHAR(20)
+);
+
+INSERT INTO overall_website_score
+(category, current_score, target_score, minimum_acceptable, excellent, gap, progress_percent, priority)
+VALUES
+('Performance',    NULL, 90, 80, 100, NULL, NULL, 'High'),
+('Accessibility',  NULL, 95, 85, 100, NULL, NULL, 'Medium'),
+('Best Practices', NULL, 100, 90, 100, NULL, NULL, 'Low'),
+('SEO',            NULL, 95, 85, 100, NULL, NULL, 'High');
+
+
+-- ============================================================
+ LEVEL 2, Table 1: Performance Metrics
+
+
+CREATE TABLE performance_metrics (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    metric VARCHAR(50),
+    current_value DECIMAL(8,3),
+    target_value DECIMAL(8,3),
+    good_range VARCHAR(30),
+    needs_improvement_range VARCHAR(30),
+    poor_range VARCHAR(30),
+    gap DECIMAL(8,3),
+    improvement_required VARCHAR(100)
+);
+
+INSERT INTO performance_metrics
+(metric, current_value, target_value, good_range, needs_improvement_range, poor_range, gap, improvement_required)
+VALUES
+('Performance Score', 59,    90,   '90-100', '50-89',    '0-49', NULL, NULL),
+('FCP (s)',           3.5,   1.8,  '<=1.8',  '1.8-3.0',  '>3.0', NULL, NULL),
+('LCP (s)',           4.1,   2.5,  '<=2.5',  '2.5-4.0',  '>4.0', NULL, NULL),
+('TBT (ms)',          430,   200,  '<=200',  '200-600',  '>600', NULL, NULL),
+('Speed Index (s)',   8.1,   3.4,  '<=3.4',  '3.4-5.8',  '>5.8', NULL, NULL),
+('CLS',               0.107, 0.1,  '<=0.10', '0.10-0.25','>0.25',NULL, NULL);
+
+
+-- ============================================================
+ LEVEL 2, Table 2: Accessibility Score Breakdown
+
+
+CREATE TABLE accessibility_score_breakdown (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    category VARCHAR(50),
+    weight DECIMAL(5,2),
+    current_score DECIMAL(6,2),
+    target_score DECIMAL(6,2),
+    gap DECIMAL(6,2),
+    current_contribution DECIMAL(6,2),
+    target_contribution DECIMAL(6,2)
+);
+
+INSERT INTO accessibility_score_breakdown
+(category, weight, current_score, target_score, gap, current_contribution, target_contribution)
+VALUES
+('Color & Contrast',      0.20, NULL, 95,  NULL, NULL, NULL),
+('Names & Labels',        0.25, NULL, 100, NULL, NULL, NULL),
+('Keyboard Navigation',   0.20, NULL, 95,  NULL, NULL, NULL),
+('Structure & Semantics', 0.20, NULL, 95,  NULL, NULL, NULL),
+('ARIA & Screen Reader',  0.15, NULL, 95,  NULL, NULL, NULL),
+('Accessibility Total',   NULL, NULL, NULL,NULL, NULL, NULL);
+
+
+-- ============================================================
+ LEVEL 2, Table 3: SEO Score Breakdown
+
+
+CREATE TABLE seo_score_breakdown (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    category VARCHAR(50),
+    weight DECIMAL(5,2),
+    current_score DECIMAL(6,2),
+    target_score DECIMAL(6,2),
+    gap DECIMAL(6,2),
+    contribution_current DECIMAL(6,2),
+    target_contribution DECIMAL(6,2)
+);
+
+INSERT INTO seo_score_breakdown
+(category, weight, current_score, target_score, gap, contribution_current, target_contribution)
+VALUES
+('Crawlability',      0.25, NULL, 95,  NULL, NULL, NULL),
+('On-Page SEO',       0.25, NULL, 95,  NULL, NULL, NULL),
+('Structured Data',   0.25, NULL, 90,  NULL, NULL, NULL),
+('Technical SEO',     0.25, NULL, 100, NULL, NULL, NULL),
+('Overall SEO Score', NULL, NULL, NULL,NULL, NULL, NULL);
+
+
+-- ============================================================
+ LEVEL 2, Table 4: Best Practices Score Breakdown
+
+
+CREATE TABLE best_practices_score_breakdown (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    category VARCHAR(50),
+    weight DECIMAL(5,2),
+    current_score DECIMAL(6,2),
+    target_score DECIMAL(6,2),
+    weighted_score DECIMAL(6,2)
+);
+
+INSERT INTO best_practices_score_breakdown
+(category, weight, current_score, target_score, weighted_score)
+VALUES
+('Security',                0.25, NULL, 100, NULL),
+('Browser Compatibility',    0.25, NULL, 100, NULL),
+('Code Quality',             0.25, NULL, 100, NULL),
+('Resource Optimization',    0.25, NULL, 100, NULL),
+('Best Practices Total',     NULL, NULL, NULL,NULL);
+
+
+-- ============================================================
+ LEVEL 2, Table 5: Improvement Priority Table
+
+
+CREATE TABLE improvement_priority_table (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    issue VARCHAR(50),
+    current_value VARCHAR(20),
+    target_value VARCHAR(20),
+    gap VARCHAR(20),
+    estimated_score_gain DECIMAL(6,2),
+    priority VARCHAR(20)
+);
+
+INSERT INTO improvement_priority_table
+(issue, current_value, target_value, gap, estimated_score_gain, priority)
+VALUES
+('Reduce LCP',            '4.1 s', '2.5 s', '1.6 s',  NULL, 'Critical'),
+('Reduce FCP',             '3.5 s', '1.8 s', '1.7 s',  NULL, 'Critical'),
+('Reduce Speed Index',     '8.1 s', '3.4 s', '4.7 s',  NULL, 'High'),
+('Reduce TBT',             '430 ms','200 ms','230 ms', NULL, 'High'),
+('Improve SEO',            NULL,    NULL,    NULL,     NULL, 'High'),
+('Improve Accessibility',  NULL,    NULL,    NULL,     NULL, 'Medium'),
+('Improve Best Practices', NULL,    NULL,    NULL,     NULL, 'Low');
+
+
+-- ============================================================
+ LEVEL 2, Table 6: Final Dashboard Summary
+
+
+CREATE TABLE final_dashboard_summary (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    section VARCHAR(50),
+    current_value DECIMAL(6,2),
+    target_value DECIMAL(6,2),
+    progress_percent DECIMAL(6,2),
+    remaining_percent DECIMAL(6,2),
+    priority VARCHAR(20)
+);
+
+INSERT INTO final_dashboard_summary
+(section, current_value, target_value, progress_percent, remaining_percent, priority)
+VALUES
+('Performance',    NULL, NULL, NULL, NULL, NULL),
+('Accessibility',  NULL, NULL, NULL, NULL, NULL),
+('Best Practices', NULL, NULL, NULL, NULL, NULL),
+('SEO',            NULL, NULL, NULL, NULL, NULL);
+
+
+-- ============================================================
+ LEVEL 3, Table 1: Core Web Vitals Factor Breakdown
+
+CREATE TABLE core_web_vitals_factors (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    metric_group VARCHAR(30),
+    factor VARCHAR(60),
+    weight_percent DECIMAL(5,2),
+    current_score DECIMAL(6,2),
+    target_score DECIMAL(6,2),
+    gap DECIMAL(6,2),
+    priority VARCHAR(20)
+);
+
+INSERT INTO core_web_vitals_factors
+(metric_group, factor, weight_percent, current_score, target_score, gap, priority)
+VALUES
+-- FCP
+('FCP', 'Server Response Time (TTFB)', 30, 45, 100, NULL, 'High'),
+('FCP', 'Render Blocking CSS',         25, 50, 100, NULL, 'High'),
+('FCP', 'Render Blocking JavaScript',  20, 55, 100, NULL, 'Medium'),
+('FCP', 'Font Loading',                10, 70, 100, NULL, 'Medium'),
+('FCP', 'Critical CSS',                10, 60, 100, NULL, 'Medium'),
+('FCP', 'HTML Document Size',           5, 80, 100, NULL, 'Low'),
+-- LCP
+('LCP', 'LCP Image Optimization',      30, 30, 100, NULL, 'Critical'),
+('LCP', 'Server Response Time',        20, 45, 100, NULL, 'High'),
+('LCP', 'Render Blocking Resources',   15, 50, 100, NULL, 'High'),
+('LCP', 'CSS Optimization',            10, 60, 100, NULL, 'Medium'),
+('LCP', 'JavaScript Execution',        10, 65, 100, NULL, 'Medium'),
+('LCP', 'Lazy Loading Above Fold',     10, 40, 100, NULL, 'High'),
+('LCP', 'CDN & Cache',                  5, 75, 100, NULL, 'Low'),
+-- TBT
+('TBT', 'JavaScript Execution Time',   35, 60, 100, NULL, 'High'),
+('TBT', 'Long Main Thread Tasks',      25, 70, 100, NULL, 'High'),
+('TBT', 'Third-party Scripts',         15, 65, 100, NULL, 'Medium'),
+('TBT', 'Unused JavaScript',           10, 75, 100, NULL, 'Medium'),
+('TBT', 'DOM Complexity',              10, 80, 100, NULL, 'Low'),
+('TBT', 'Event Listeners',              5, 90, 100, NULL, 'Low'),
+-- Speed Index
+('Speed Index', 'Above-the-Fold Rendering', 30, 35, 100, NULL, 'High'),
+('Speed Index', 'CSS Delivery',             20, 45, 100, NULL, 'High'),
+('Speed Index', 'JavaScript Loading',       20, 40, 100, NULL, 'High'),
+('Speed Index', 'Image Loading',            15, 50, 100, NULL, 'Medium'),
+('Speed Index', 'Server Performance',       10, 60, 100, NULL, 'Medium'),
+('Speed Index', 'Browser Caching',           5, 80, 100, NULL, 'Low'),
+-- CLS
+('CLS', 'Missing Image Width & Height', 30, 95, 100, NULL, 'Low'),
+('CLS', 'Dynamic Content Injection',    20, 90, 100, NULL, 'Low'),
+('CLS', 'Font Swap/Layout Shift',       15, 95, 100, NULL, 'Low'),
+('CLS', 'Ads & Embedded Content',       15, 90, 100, NULL, 'Medium'),
+('CLS', 'Animation Without Transform',  10, 95, 100, NULL, 'Low'),
+('CLS', 'Lazy-loaded Elements',         10, 95, 100, NULL, 'Low');
+
+
+-- ============================================================
+ LEVEL 3, Table 2: Accessibility Sub-Factor Breakdown
+
+
+CREATE TABLE accessibility_factors (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    subcategory VARCHAR(40),
+    factor VARCHAR(60),
+    weight_percent DECIMAL(5,2),
+    current_score DECIMAL(6,2),
+    target_score DECIMAL(6,2),
+    gap DECIMAL(6,2),
+    priority VARCHAR(20)
+);
+
+INSERT INTO accessibility_factors
+(subcategory, factor, weight_percent, current_score, target_score, gap, priority)
+VALUES
+-- Color & Contrast
+('Color & Contrast', 'Text Color Contrast',        35, 65, 100, NULL, 'High'),
+('Color & Contrast', 'Background Contrast',        20, 70, 100, NULL, 'High'),
+('Color & Contrast', 'Button Contrast',            15, 80, 100, NULL, 'Medium'),
+('Color & Contrast', 'Link Contrast',               10, 75, 100, NULL, 'Medium'),
+('Color & Contrast', 'Focus Indicator Visibility',  10, 70, 100, NULL, 'Medium'),
+('Color & Contrast', 'Placeholder Contrast',        10, 80, 100, NULL, 'Low'),
+-- Names & Labels
+('Names & Labels', 'Image ALT Text',           30, 70, 100, NULL, 'High'),
+('Names & Labels', 'Form Input Labels',        25, 75, 100, NULL, 'High'),
+('Names & Labels', 'Button Accessible Name',   20, 80, 100, NULL, 'Medium'),
+('Names & Labels', 'Link Descriptive Text',    15, 75, 100, NULL, 'Medium'),
+('Names & Labels', 'iframe Title',             10, 80, 100, NULL, 'Low'),
+-- Keyboard Navigation
+('Keyboard Navigation', 'Keyboard Accessible Menu', 30, 65, 100, NULL, 'High'),
+('Keyboard Navigation', 'Tab Navigation',           25, 70, 100, NULL, 'High'),
+('Keyboard Navigation', 'Focus Order',              20, 75, 100, NULL, 'Medium'),
+('Keyboard Navigation', 'Skip Navigation Link',     15, 65, 100, NULL, 'Medium'),
+('Keyboard Navigation', 'Visible Keyboard Focus',   10, 80, 100, NULL, 'Low'),
+-- Structure & Semantics
+('Structure & Semantics', 'Proper Heading Structure', 30, 80, 100, NULL, 'Medium'),
+('Structure & Semantics', 'Landmark Elements',        20, 75, 100, NULL, 'Medium'),
+('Structure & Semantics', 'HTML Semantic Tags',       20, 85, 100, NULL, 'Medium'),
+('Structure & Semantics', 'List Structure',           15, 85, 100, NULL, 'Low'),
+('Structure & Semantics', 'Table Headers',            15, 75, 100, NULL, 'Low'),
+-- ARIA & Screen Reader
+('ARIA & Screen Reader', 'ARIA Labels',                    30, 65, 100, NULL, 'High'),
+('ARIA & Screen Reader', 'ARIA Roles',                     25, 70, 100, NULL, 'High'),
+('ARIA & Screen Reader', 'Screen Reader Compatibility',    20, 70, 100, NULL, 'Medium'),
+('ARIA & Screen Reader', 'Accessible Dialogs',             15, 65, 100, NULL, 'Medium'),
+('ARIA & Screen Reader', 'Live Region Support',            10, 75, 100, NULL, 'Low');
+
+
+-- ============================================================
+ LEVEL 3, Table 3: SEO Sub-Factor Breakdown
+
+
+CREATE TABLE seo_factors (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    subcategory VARCHAR(40),
+    factor VARCHAR(60),
+    weight_percent DECIMAL(5,2),
+    current_score DECIMAL(6,2),
+    target_score DECIMAL(6,2),
+    gap DECIMAL(6,2)
+);
+
+INSERT INTO seo_factors
+(subcategory, factor, weight_percent, current_score, target_score, gap)
+VALUES
+-- Crawlability
+('Crawlability', 'XML Sitemap',        25, 80, 100, NULL),
+('Crawlability', 'Robots.txt',         25, 85, 100, NULL),
+('Crawlability', 'Canonical Tags',     25, 35, 100, NULL),
+('Crawlability', 'Page Indexability',  25, 20, 100, NULL),
+-- On-Page SEO
+('On-Page SEO', 'Title Tags',          25, 85, 100, NULL),
+('On-Page SEO', 'Meta Description',    25, 45, 100, NULL),
+('On-Page SEO', 'Heading Structure',   25, 60, 100, NULL),
+('On-Page SEO', 'Image ALT Text',      25, 50, 100, NULL),
+-- Structured Data
+('Structured Data', 'Organization Schema', 25, 40, 100, NULL),
+('Structured Data', 'Breadcrumb Schema',   25, 45, 100, NULL),
+('Structured Data', 'FAQ Schema',          25, 55, 100, NULL),
+('Structured Data', 'Open Graph Tags',     25, 60, 100, NULL),
+-- Technical SEO
+('Technical SEO', 'HTTPS Security',    25, 100, 100, NULL),
+('Technical SEO', 'URL Structure',     25, 80,  100, NULL),
+('Technical SEO', 'Broken Links',      25, 70,  100, NULL),
+('Technical SEO', 'Mobile Friendly',   25, 65,  100, NULL);
+
+
+-- ============================================================
+ LEVEL 3 Table 4: Best Practices Sub-Factor Breakdown
+
+
+CREATE TABLE best_practices_factors (
+    id INT PRIMARY KEY AUTO_INCREMENT,
+    subcategory VARCHAR(40),
+    factor VARCHAR(60),
+    weight_percent DECIMAL(5,2),
+    current_score DECIMAL(6,2),
+    target_score DECIMAL(6,2),
+    gap DECIMAL(6,2)
+);
+
+INSERT INTO best_practices_factors
+(subcategory, factor, weight_percent, current_score, target_score, gap)
+VALUES
+-- Security
+('Security', 'HTTPS Implementation',        25, 100, 100, NULL),
+('Security', 'Mixed Content',               25, 95,  100, NULL),
+('Security', 'Safe External Links',         25, 90,  100, NULL),
+('Security', 'Secure JavaScript Libraries', 25, 95,  100, NULL),
+-- Browser Compatibility
+('Browser Compatibility', 'Modern Browser Support', 25, 95, 100, NULL),
+('Browser Compatibility', 'Deprecated APIs',        25, 85, 100, NULL),
+('Browser Compatibility', 'Console Errors',         25, 90, 100, NULL),
+('Browser Compatibility', 'Console Warnings',       25, 90, 100, NULL),
+-- Code Quality
+('Code Quality', 'JavaScript Errors',           25, 85, 100, NULL),
+('Code Quality', 'CSS Validation',              25, 90, 100, NULL),
+('Code Quality', 'HTML Validation',             25, 90, 100, NULL),
+('Code Quality', 'Third-Party Script Quality',  25, 87, 100, NULL),
+-- Resource Optimization
+('Resource Optimization', 'Image Format Optimization',  25, 95,  100, NULL),
+('Resource Optimization', 'Font Optimization',           25, 95,  100, NULL),
+('Resource Optimization', 'Cache Configuration',         25, 90,  100, NULL),
+('Resource Optimization', 'Compression (Gzip/Brotli)',   25, 100, 100, NULL);
+
+   ============================================================
+--                      END OF DATA                             --
+   ============================================================
